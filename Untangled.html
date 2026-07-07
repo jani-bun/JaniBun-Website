@@ -1,12 +1,12 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Untangled — Jani Buńka</title><link rel="icon" href="Pic/about/Squiggle.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Untangled — Jani Buńka</title><link rel="icon" href="Logo.PNG" type="image/png"><link rel="stylesheet" href="style.css"></head><body>
 <nav class="topnav always" id="navbar" role="navigation" aria-label="Main navigation">
   <ul>
     <li class="nav-logo"><a href="index.html">Jani Buńka</a></li>
     <li style="display:flex;align-items:center;gap:1rem;">
       <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
         <a href="index.html#work">Work</a>
         <a href="About.html">About</a>
-        <a href="mailto:janbunka0@gmail.com">Contact</a>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
@@ -23,13 +23,15 @@
       <span class="project-year">2024</span>
     </div>
   </div>
-  <div class="video-wrap">
-    <video controls poster="Pic/untangled/IMG_32.JPEG" preload="metadata" style="filter:none;-webkit-filter:none;">
-      <source src="Pic/untangled/VID_1.MP4" type="video/mp4">
-    </video>
-  </div>
   <div class="project-body">
-    <span class="project-body__label">About the project</span>
+    <div class="project-body__side">
+      <span class="project-body__label">About the project</span>
+      <div class="video-wrap video-wrap--inline">
+        <video controls poster="Pic/untangled/IMG_32.JPEG" preload="metadata" style="filter:none;-webkit-filter:none;">
+          <source src="Pic/untangled/VID_1.MP4" type="video/mp4">
+        </video>
+      </div>
+    </div>
     <div class="project-body__text">
       <p><strong>Untangled</strong> is a group-made interactive experience, part of the <strong>Narrative Spaces and Graphic Design</strong> term at Willem de Kooning Academy — a story about the feeling of being stuck inside your own head.</p>
       <p>The experience takes viewers on a journey through a forest in multiple phases: initial discomfort, helplessness, then relief. After each phase, a white screen gives a moment to physically transition to the next stage — prompting reflection on the journey overcome.</p>
@@ -46,4 +48,4 @@
 <script>
 const t=document.getElementById("navToggle"),n=document.getElementById("navLinks");
 if(t&&n)t.addEventListener("click",()=>n.classList.toggle("open"));
-</script></body></html>
+</script><script src="nav.js"></script></body></html>

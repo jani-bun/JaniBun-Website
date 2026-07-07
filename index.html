@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jani Buńka — Graphic Designer</title>
   <meta name="description" content="Portfolio of Jani Buńka, graphic designer based in Rotterdam. WdKA student.">
-  <link rel="icon" href="Pic/about/Squiggle.svg" type="image/svg+xml">
+  <link rel="icon" href="Logo.PNG" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -252,6 +252,29 @@ const navLinks = document.getElementById('navLinks');
 if (toggle && navLinks) toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
 
 // Work filter
+const workGrid = document.getElementById('workGrid');
+
+function resizeWorkGridItems() {
+  if (!workGrid) return;
+  const styles = getComputedStyle(workGrid);
+  const rowHeight = parseFloat(styles.getPropertyValue('--mosaic-row')) || parseFloat(styles.gridAutoRows) || 8;
+  const rowGap = parseFloat(styles.rowGap) || 0;
+
+  workGrid.querySelectorAll('.work-cell').forEach(cell => {
+    if (cell.style.display === 'none') return;
+    cell.style.gridRowEnd = 'auto';
+    const tile = cell.querySelector('.tile-link');
+    if (!tile) return;
+    const tileHeight = tile.getBoundingClientRect().height;
+    const span = Math.max(1, Math.ceil((tileHeight + rowGap) / (rowHeight + rowGap)));
+    cell.style.gridRowEnd = `span ${span}`;
+  });
+}
+
+function scheduleWorkGridResize() {
+  requestAnimationFrame(resizeWorkGridItems);
+}
+
 function filterSelection(cat, e) {
   document.querySelectorAll('.filterDiv').forEach(el => {
     const match = cat === 'all' || el.classList.contains(cat);
@@ -261,9 +284,17 @@ function filterSelection(cat, e) {
   });
   document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
   if (e && e.currentTarget) e.currentTarget.classList.add('active');
+  scheduleWorkGridResize();
 }
 document.querySelectorAll('.filterDiv').forEach(el => el.classList.add('show'));
+document.querySelectorAll('.work-grid img').forEach(img => {
+  if (img.complete) return;
+  img.addEventListener('load', scheduleWorkGridResize, { once: true });
+});
+window.addEventListener('load', resizeWorkGridItems);
+window.addEventListener('resize', scheduleWorkGridResize);
+scheduleWorkGridResize();
 </script>
 
-</body>
+<script src="nav.js"></script></body>
 </html>

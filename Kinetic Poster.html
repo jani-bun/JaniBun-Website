@@ -1,12 +1,12 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Kinetic Poster — Jani Buńka</title><link rel="icon" href="Pic/about/Squiggle.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Kinetic Poster — Jani Buńka</title><link rel="icon" href="Logo.PNG" type="image/png"><link rel="stylesheet" href="style.css"></head><body>
 <nav class="topnav always" id="navbar" role="navigation" aria-label="Main navigation">
   <ul>
     <li class="nav-logo"><a href="index.html">Jani Buńka</a></li>
     <li style="display:flex;align-items:center;gap:1rem;">
       <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
         <a href="index.html#work">Work</a>
         <a href="About.html">About</a>
-        <a href="mailto:janbunka0@gmail.com">Contact</a>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
@@ -24,17 +24,19 @@
     </div>
   </div>
   <div class="project-body">
-    <span class="project-body__label">About the project</span>
+    <div class="project-body__side">
+      <span class="project-body__label">About the project</span>
+      <div class="video-wrap video-wrap--inline video-wrap--portrait">
+        <video controls poster="Pic/kinetic-poster/IMG_90.JPEG" preload="metadata" style="filter:none;-webkit-filter:none;">
+          <source src="Pic/kinetic-poster/IMG_90_VID.webm" type="video/webm">
+        </video>
+      </div>
+    </div>
     <div class="project-body__text">
       <p>A kinetic poster created for the <strong>Narrative Spaces and Graphic Design</strong> term at Willem de Kooning Academy.</p>
       <p>This animated poster explores themes of isolation and rejection in modern society — how social media and television amplify feelings of loneliness, disconnection, and insecurity. A looping animation blends static noise textures, a silhouetted reflection, and an Instagram-style interface to mimic the experience of endless scrolling.</p>
       <p>Designed for vertical display (1080×1920 px), envisioned for public waiting spaces such as train stations and bus stops — environments where many people retreat into their screens.</p>
     </div>
-  </div>
-  <div class="video-wrap">
-    <video controls poster="Pic/kinetic-poster/IMG_90.JPEG" preload="metadata" style="filter:none;-webkit-filter:none;">
-      <source src="Pic/kinetic-poster/IMG_90_VID.webm" type="video/webm">
-    </video>
   </div>
 </main>
 <footer class="site-footer">
@@ -47,4 +49,4 @@
 <script>
 const t=document.getElementById("navToggle"),n=document.getElementById("navLinks");
 if(t&&n)t.addEventListener("click",()=>n.classList.toggle("open"));
-</script></body></html>
+</script><script src="nav.js"></script></body></html>

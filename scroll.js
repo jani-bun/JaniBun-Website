@@ -19,6 +19,7 @@
   const scrollCue = document.querySelector('.hero-scroll');
   const revealBtn = document.getElementById('revealBtn');
   const navbar    = document.getElementById('navbar');
+  const work      = document.getElementById('work');
   if (!wrapper || !pathEl) return;
 
   /* ── Mobile ───────────────────────────────────────────────────── */
@@ -158,7 +159,9 @@
       revealBtn.style.opacity       = sp < 0.05 ? '1' : String(Math.max(0, 1 - sp / 0.12));
       revealBtn.style.pointerEvents = sp > 0.08 ? 'none' : 'auto';
     }
-    if (navbar) navbar.classList.toggle('visible', sp >= 1);
+    if (navbar && work) {
+      navbar.classList.toggle('visible', work.getBoundingClientRect().top <= navbar.offsetHeight);
+    }
   }
 
   let ticking = false;
@@ -228,7 +231,9 @@
           requestAnimationFrame(frame);
         } else {
           buttonAnimating = false;
-          if (navbar) navbar.classList.add('visible');
+          if (navbar && work) {
+            navbar.classList.toggle('visible', work.getBoundingClientRect().top <= navbar.offsetHeight);
+          }
         }
       }
       requestAnimationFrame(frame);

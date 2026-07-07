@@ -1,12 +1,12 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Kindergarten Mural — Jani Buńka</title><link rel="icon" href="Pic/about/Squiggle.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Kindergarten Mural — Jani Buńka</title><link rel="icon" href="Logo.PNG" type="image/png"><link rel="stylesheet" href="style.css"></head><body>
 <nav class="topnav always" id="navbar" role="navigation" aria-label="Main navigation">
   <ul>
     <li class="nav-logo"><a href="index.html">Jani Buńka</a></li>
     <li style="display:flex;align-items:center;gap:1rem;">
       <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
         <a href="index.html#work">Work</a>
         <a href="About.html">About</a>
-        <a href="mailto:janbunka0@gmail.com">Contact</a>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
@@ -20,15 +20,15 @@
     <h1 class="project-title">Kindergarten Mural</h1>
   </div>
   <div class="scroll-pan" style="margin-top:clamp(2rem,4vh,3rem);">
-    <img src="Pic/kindergarten/IMG_A20.JPG" alt="Kindergarten Mural full view">
+    <img src="Pic/kindergarten/IMG_A90.JPG" alt="Kindergarten Mural full view">
   </div>
   <span class="section-label">Process &amp; iterations</span>
-  <div class="process-gallery">
+  <div class="process-gallery process-gallery--kindergarten">
     <a href="Pic/kindergarten/IMG_A4.JPEG" target="_blank"><img src="Pic/kindergarten/IMG_A4.JPEG" alt="Process 1" loading="lazy"></a>
     <a href="Pic/kindergarten/IMG_A5.JPEG" target="_blank"><img src="Pic/kindergarten/IMG_A5.JPEG" alt="Process 2" loading="lazy"></a>
     <a href="Pic/kindergarten/IMG_A6.JPEG" target="_blank"><img src="Pic/kindergarten/IMG_A6.JPEG" alt="Process 3" loading="lazy"></a>
     <a href="Pic/kindergarten/IMG_A7.JPEG" target="_blank"><img src="Pic/kindergarten/IMG_A7.JPEG" alt="Process 4" loading="lazy"></a>
-    <a href="Pic/kindergarten/IMG_A3.JPG"  target="_blank"><img src="Pic/kindergarten/IMG_A3.JPG"  alt="Process 5" loading="lazy"></a>
+    <a class="gallery-full" href="Pic/kindergarten/IMG_A3.JPG"  target="_blank"><img src="Pic/kindergarten/IMG_A3.JPG"  alt="Process 5" loading="lazy"></a>
   </div>
 </main>
 <footer class="site-footer">
@@ -41,4 +41,4 @@
 <script>
 const t=document.getElementById("navToggle"),n=document.getElementById("navLinks");
 if(t&&n)t.addEventListener("click",()=>n.classList.toggle("open"));
-</script></body></html>
+</script><script src="nav.js"></script></body></html>

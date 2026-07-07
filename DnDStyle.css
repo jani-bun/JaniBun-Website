@@ -1,6 +1,6 @@
 body {
   background-color: #2b2b2b; 
-  background-image: url(pic/Back1.PNG);
+  background-image: url("Pic/portfolio-old/Back1.PNG");
   background-size: 105%;
   color: #f4f4f4;
   margin: 0;
@@ -584,14 +584,14 @@ font-weight: 530;
 }
 
 
-#tile1 {background-image: url("pic/JACK1.PNG");background-size:cover ; }
-#tile2 {background-image: url("pic/JACK2.PNG");background-size:cover ; }
-#tile3 {background-image: url("pic/JACK3.PNG");background-size:cover ; }
-#tile4 {background-image: url("pic/JACK4.PNG");background-size:cover ; }
-#tile5 {background-image: url("pic/KELLOG1.PNG");background-size:cover ; }
-#tile6 {background-image: url("pic/KELLOG2.PNG");background-size:cover ; }
-#tile7 {background-image: url("pic/KELLOG3.PNG");background-size:cover ; }
-#tile8 {background-image: url("pic/KELLOG4.PNG");background-size:cover ; }
+#tile1 {background-image: url("Pic/JACK1.PNG");background-size:cover ; }
+#tile2 {background-image: url("Pic/JACK2.PNG");background-size:cover ; }
+#tile3 {background-image: url("Pic/JACK3.PNG");background-size:cover ; }
+#tile4 {background-image: url("Pic/JACK4.PNG");background-size:cover ; }
+#tile5 {background-image: url("Pic/KELLOG1.PNG");background-size:cover ; }
+#tile6 {background-image: url("Pic/KELLOG2.PNG");background-size:cover ; }
+#tile7 {background-image: url("Pic/KELLOG3.PNG");background-size:cover ; }
+#tile8 {background-image: url("Pic/KELLOG4.PNG");background-size:cover ; }
 
 
 
