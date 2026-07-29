@@ -90,10 +90,28 @@
       <button class="btn" onclick="filterSelection('Posters',event)">Poster</button>
       <button class="btn" onclick="filterSelection('Publication',event)">Publication</button>
       <button class="btn" onclick="filterSelection('Other',event)">Other</button>
+      <button class="btn" onclick="filterSelection('Professional',event)">Professional</button>
     </div>
   </div>
 
   <div class="work-grid" id="workGrid">
+
+    <!-- ── Image Factory — featured case study (spans 2 cols) ── -->
+    <div class="work-cell" style="grid-column:span 2;">
+      <a href="Image Factory.html" class="tile-link">
+        <div class="filterDiv Professional show">
+          <div class="tile-img-wrap" style="aspect-ratio:16/7;">
+            <img src="Pic/image-factory/cover.jpg" alt="Image Factory case study preview" loading="lazy"
+                 onerror="this.style.display='none';this.parentElement.style.background='#f7f7f7'">
+          </div>
+          <div class="tile-meta">
+            <h2>Image Factory</h2>
+            <span>2026</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
 
     <div class="work-cell">
       <a href="Radio Girl.html" class="tile-link">

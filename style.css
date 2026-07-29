@@ -1067,3 +1067,296 @@ body.grayscale-off img {
   .about-grid { grid-template-columns: 1fr; }
   .about-img { height: 60vw; border-right: none; border-bottom: 1px solid var(--black); }
 }
+
+/* ── INDEX TYPOGRAPHY REFRESH ─────────────────────────────────────────────
+   Keeps the original layout and interactions, but gives the homepage a
+   stronger editorial voice. */
+body:has(#heroWrapper) {
+  --display-font: "Inter", Arial, sans-serif;
+}
+
+body:has(#heroWrapper) .hero::before,
+body:has(#heroWrapper) .hero::after {
+  position: absolute;
+  z-index: 1;
+  font-size: clamp(.56rem, .7vw, .72rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--black);
+  pointer-events: none;
+}
+body:has(#heroWrapper) .hero::before {
+  content: "Visual identities · Editorial · Image-making";
+  left: var(--gutter);
+  top: 50%;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+}
+body:has(#heroWrapper) .hero::after {
+  content: "Rotterdam · The Netherlands";
+  right: var(--gutter);
+  top: 50%;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+}
+
+body:has(#heroWrapper) svg.squiggle {
+  width: min(82vw, 760px);
+}
+
+body:has(#heroWrapper) #revealBtn,
+body:has(#heroWrapper) .hero-scroll {
+  font-weight: 700;
+  letter-spacing: .24em;
+}
+
+body:has(#heroWrapper) #work::before {
+  content: "Selected\A Work";
+  white-space: pre;
+  display: block;
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter) clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--black);
+  font-family: var(--display-font);
+  font-size: clamp(4.5rem, 13vw, 12rem);
+  font-weight: 600;
+  line-height: .72;
+  letter-spacing: -.085em;
+  text-transform: uppercase;
+}
+
+body:has(#heroWrapper) .filter-bar {
+  justify-content: flex-start;
+  gap: .6rem;
+  padding-block: 1rem;
+  border-bottom-color: var(--black);
+}
+body:has(#heroWrapper) .btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+body:has(#heroWrapper) .btn {
+  min-width: 5.5rem;
+  margin: 0;
+  padding: .42rem .8rem;
+  border: 1px solid var(--black);
+  border-radius: 999px;
+  color: var(--black);
+  font-size: .6rem;
+  letter-spacing: .12em;
+}
+body:has(#heroWrapper) .btn:hover,
+body:has(#heroWrapper) .btn.active {
+  background: var(--black);
+  color: var(--white);
+  font-weight: 600;
+}
+
+body:has(#heroWrapper) .work-grid {
+  counter-reset: portfolio-item;
+}
+body:has(#heroWrapper) .work-cell {
+  counter-increment: portfolio-item;
+}
+body:has(#heroWrapper) .tile-meta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  min-height: 5rem;
+  margin-top: 0;
+  padding: .85rem 0 0 2.25rem;
+  border-top-color: var(--black);
+}
+body:has(#heroWrapper) .tile-meta::before {
+  content: counter(portfolio-item, decimal-leading-zero);
+  position: absolute;
+  top: .95rem;
+  left: 0;
+  font-size: .6rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+body:has(#heroWrapper) .tile-meta h2 {
+  max-width: 15ch;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  font-weight: 500;
+  line-height: .92;
+  letter-spacing: -.045em;
+}
+body:has(#heroWrapper) .tile-meta span {
+  padding-top: .12rem;
+  font-size: .6rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--black);
+}
+body:has(#heroWrapper) .site-footer {
+  min-height: clamp(8rem, 16vw, 14rem);
+  align-items: flex-end;
+}
+body:has(#heroWrapper) .footer-copy {
+  color: var(--black);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  body:has(#heroWrapper) .hero::before,
+  body:has(#heroWrapper) .hero::after { display: none; }
+  body:has(#heroWrapper) svg.squiggle { width: min(94vw, 450px); }
+  body:has(#heroWrapper) #work::before {
+    padding-top: 3.5rem;
+    font-size: clamp(4rem, 21vw, 7rem);
+  }
+  body:has(#heroWrapper) .filter-bar { overflow-x: auto; }
+  body:has(#heroWrapper) .btn-group { flex-wrap: nowrap; }
+  body:has(#heroWrapper) .tile-meta { min-height: 4.5rem; }
+}
+
+/* ── EDITORIAL SYSTEM: PROJECT + ABOUT PAGES ───────────────────────────── */
+body:has(#heroWrapper) .filter-bar { justify-content: center; }
+
+body:not(:has(#heroWrapper)) .topnav.always .nav-logo a {
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+body:not(:has(#heroWrapper)) .topnav.always .nav-links a {
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+body:not(:has(#heroWrapper)) .back-link {
+  border-bottom: 1px solid var(--black);
+  color: var(--black);
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+body:not(:has(#heroWrapper)) .project-hero {
+  min-height: 82svh;
+}
+body:not(:has(#heroWrapper)) .project-hero__info {
+  position: relative;
+  padding: clamp(2rem, 4vw, 4rem);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+body:not(:has(#heroWrapper)) .project-hero__info::before {
+  content: "Selected project";
+  position: absolute;
+  top: clamp(2rem, 4vw, 4rem);
+  left: clamp(2rem, 4vw, 4rem);
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+body:not(:has(#heroWrapper)) .project-title {
+  max-width: 9ch;
+  font-family: var(--font) !important;
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 600;
+  line-height: .78;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+}
+body:not(:has(#heroWrapper)) .project-title[style*="Jersey 10"] {
+  font-family: "Jersey 10", monospace !important;
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+body:not(:has(#heroWrapper)) .project-tag,
+body:not(:has(#heroWrapper)) .project-year,
+body:not(:has(#heroWrapper)) .about-tag {
+  color: var(--black);
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+body:not(:has(#heroWrapper)) .project-year {
+  align-self: flex-end;
+  border: 1px solid var(--black);
+  border-radius: 999px;
+  padding: .4rem .7rem;
+}
+body:not(:has(#heroWrapper)) .project-body {
+  grid-template-columns: minmax(9rem, .7fr) minmax(0, 1.6fr);
+  padding-block: clamp(5rem, 10vw, 10rem);
+}
+body:not(:has(#heroWrapper)) .project-body__label {
+  border-top-color: var(--black);
+  color: var(--black);
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+body:not(:has(#heroWrapper)) .project-body__text {
+  border-top-color: var(--black);
+  padding-top: 1rem;
+}
+body:not(:has(#heroWrapper)) .project-body__text p {
+  max-width: 42ch;
+  font-size: clamp(1.2rem, 1.8vw, 1.75rem);
+  line-height: 1.28;
+  letter-spacing: -.025em;
+}
+body:not(:has(#heroWrapper)) .section-label {
+  color: var(--black);
+  border-top-color: var(--black);
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+body:not(:has(#heroWrapper)) .game-info-col h2 {
+  max-width: 8ch;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 600;
+  line-height: .82;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+}
+
+body:not(:has(#heroWrapper)) .about-content {
+  padding: clamp(2.5rem, 5vw, 5rem);
+}
+body:not(:has(#heroWrapper)) .about-content h1 {
+  max-width: 8ch;
+  font-size: clamp(4rem, 7.5vw, 8rem);
+  font-weight: 600;
+  line-height: .78;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+}
+body:not(:has(#heroWrapper)) .about-content p {
+  max-width: 46ch;
+  color: var(--black);
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  line-height: 1.42;
+  letter-spacing: -.015em;
+}
+body:not(:has(#heroWrapper)) .about-email a {
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+body:not(:has(#heroWrapper)) .site-footer {
+  min-height: clamp(8rem, 16vw, 14rem);
+  align-items: flex-end;
+}
+body:not(:has(#heroWrapper)) .footer-copy {
+  color: var(--black);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  body:not(:has(#heroWrapper)) .project-hero__info::before { display: none; }
+  body:not(:has(#heroWrapper)) .project-title {
+    font-size: clamp(3.5rem, 17vw, 6rem);
+  }
+  body:not(:has(#heroWrapper)) .project-body { grid-template-columns: 1fr; }
+  body:not(:has(#heroWrapper)) .project-body__text p { font-size: 1.2rem; }
+  body:not(:has(#heroWrapper)) .about-content h1 {
+    font-size: clamp(3.5rem, 17vw, 6rem);
+  }
+}
