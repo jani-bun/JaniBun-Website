@@ -1194,7 +1194,6 @@ body:has(#heroWrapper) .tile-meta span {
   color: var(--black);
 }
 body:has(#heroWrapper) .site-footer {
-  min-height: clamp(8rem, 16vw, 14rem);
   align-items: flex-end;
 }
 body:has(#heroWrapper) .footer-copy {
