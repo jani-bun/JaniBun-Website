@@ -7,433 +7,6 @@
   <meta name="description" content="Role study: Graphic Designer at Image Factory — editorial, client strategy and experiential branding.">
   <link rel="icon" href="Logo.PNG" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <style>
-
-    :root { --if-gap: clamp(4rem, 8vw, 7rem); }
-
-    /* ── HERO ── */
-    .cs-hero {
-      margin-top: var(--nav-h);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 90svh;
-      border-bottom: 1px solid var(--black);
-    }
-    .cs-hero__left {
-      border-right: 1px solid var(--black);
-      padding: clamp(2.5rem,6vw,6rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .cs-hero__right {
-      padding: clamp(2.5rem,6vw,6rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-    .cs-hero__overline {
-      font-size: .62rem;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--mid);
-      font-weight: 600;
-    }
-    .cs-hero__title {
-      font-size: clamp(3.5rem,8vw,8rem);
-      font-weight: 600;
-      letter-spacing: -.04em;
-      line-height: .9;
-      text-transform: uppercase;
-      margin-top: 1.5rem;
-    }
-    .cs-hero__title--logo { margin-top: 1.5rem; display: flex; }
-    .cs-hero__logo-img {
-      width: min(78%, 460px);
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-    .cs-hero__role {
-      font-size: clamp(1rem,1.4vw,1.2rem);
-      color: var(--mid);
-      line-height: 1.6;
-      max-width: 44ch;
-      margin-bottom: 2rem;
-    }
-    .cs-hero__meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem 2rem;
-      border-top: 1px solid var(--soft);
-      padding-top: 1.5rem;
-    }
-    .cs-meta-item__label {
-      font-size: .58rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--mid);
-      font-weight: 600;
-      display: block;
-      margin-bottom: .25rem;
-    }
-    .cs-meta-item__value {
-      font-size: clamp(.85rem,1vw,.95rem);
-      font-weight: 500;
-    }
-
-    /* ── CLIENTS TICKER ── */
-    .clients-bar {
-      border-top: 1px solid var(--soft);
-      border-bottom: 1px solid var(--soft);
-      overflow: hidden;
-      padding: 1.1rem 0;
-    }
-    .clients-track {
-      display: flex;
-      animation: ticker 18s linear infinite;
-      width: max-content;
-    }
-    .clients-track:hover { animation-play-state: paused; }
-    @keyframes ticker {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-    .client-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 2.5rem;
-      white-space: nowrap;
-      border-right: 1px solid var(--soft);
-    }
-    .client-item img {
-      height: clamp(16px, 2.1vw, 26px);
-      width: auto;
-      max-width: clamp(90px, 9vw, 140px);
-      object-fit: contain;
-      filter: grayscale(100%);
-      opacity: .7;
-      transition: filter .3s, opacity .3s;
-    }
-    .client-item:hover img { filter: grayscale(0%); opacity: 1; }
-
-    /* ── CHAPTER ── */
-    .chapter { border-top: 1px solid var(--black); }
-    .chapter-header {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: end;
-      gap: 2rem;
-      padding: clamp(2rem,4vw,3.5rem) var(--gutter);
-      border-bottom: 1px solid var(--soft);
-    }
-    .chapter-number {
-      font-size: clamp(4rem,10vw,9rem);
-      font-weight: 600;
-      letter-spacing: -.06em;
-      line-height: 1;
-      color: var(--soft);
-      user-select: none;
-    }
-    .chapter-title__sub {
-      font-size: .62rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--mid);
-      font-weight: 600;
-      display: block;
-      margin-bottom: .5rem;
-    }
-    .chapter-title__main {
-      font-size: clamp(1.8rem,3.5vw,3rem);
-      font-weight: 600;
-      letter-spacing: -.03em;
-      line-height: 1;
-    }
-
-    /* ── SECTION BODY ── */
-    .cs-section {
-      max-width: var(--maxw);
-      margin-inline: auto;
-      padding: var(--if-gap) var(--gutter);
-    }
-    .cs-body {
-      display: grid;
-      grid-template-columns: minmax(9rem,.65fr) 1fr;
-      gap: clamp(2rem,5vw,6rem);
-      align-items: start;
-    }
-    .cs-body__label {
-      font-size: .62rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--mid);
-      font-weight: 600;
-      border-top: 1px solid var(--soft);
-      padding-top: .5rem;
-      position: sticky;
-      top: calc(var(--nav-h) + 1.5rem);
-    }
-    .cs-body__text {
-      border-top: 1px solid var(--soft);
-      padding-top: 1rem;
-    }
-    .cs-body__text p {
-      font-size: clamp(1rem,1.25vw,1.15rem);
-      line-height: 1.75;
-      color: var(--black);
-      max-width: 58ch;
-      margin-bottom: 1.2rem;
-    }
-    .cs-body__text p:last-child { margin-bottom: 0; }
-
-    /* ── MARQUEE ── */
-    .marquee-wrap {
-      overflow: hidden;
-      border-top: 1px solid var(--soft);
-      border-bottom: 1px solid var(--soft);
-      padding: 1.5rem 0;
-      background: var(--surface);
-    }
-    .marquee-track {
-      display: flex;
-      gap: 1rem;
-      animation: marquee 30s linear infinite;
-      width: max-content;
-    }
-    .marquee-track:hover { animation-play-state: paused; }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-    .marquee-card {
-      width: clamp(120px,13vw,180px);
-      aspect-ratio: 3/4;
-      background: var(--soft);
-      flex-shrink: 0;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .marquee-card img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%);
-      transition: filter .4s;
-    }
-    .marquee-card:hover img { filter: grayscale(0%); }
-    .marquee-card__label {
-      font-size: .55rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--mid);
-      font-weight: 600;
-      text-align: center;
-      padding: .5rem;
-    }
-
-    /* ── SPREAD GRID ── */
-    .spread-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 1px;
-      background: var(--soft);
-      max-width: var(--maxw);
-      margin-inline: auto;
-    }
-    .spread-cell {
-      background: var(--white);
-      overflow: hidden;
-      aspect-ratio: 4/3;
-      position: relative;
-    }
-    .spread-cell img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%);
-      transition: filter .4s, transform .4s;
-    }
-    .spread-cell:hover img {
-      filter: grayscale(0%);
-      transform: scale(1.04);
-    }
-    .spread-cell--wide  { grid-column: span 2; aspect-ratio: 16/9; }
-    .spread-cell--tall  { grid-row: span 2; aspect-ratio: auto; }
-    .spread-cell--ph {
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: .4rem;
-    }
-    .spread-cell--ph span {
-      font-size: .55rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--mid);
-      font-weight: 600;
-    }
-
-    /* ── IMPACT TABLE ── */
-    .impact-wrap {
-      max-width: var(--maxw);
-      margin-inline: auto;
-      padding: var(--if-gap) var(--gutter);
-    }
-    .impact-label {
-      font-size: .62rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--mid);
-      font-weight: 600;
-      border-top: 1px solid var(--black);
-      padding-top: .5rem;
-      margin-bottom: 2rem;
-      display: block;
-    }
-    .impact-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: clamp(.78rem,1vw,.92rem);
-    }
-    .impact-table th {
-      text-align: left;
-      font-size: .56rem;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--mid);
-      font-weight: 600;
-      padding: .75rem 1rem .75rem 0;
-      border-bottom: 1px solid var(--soft);
-    }
-    .impact-table td {
-      padding: 1.1rem 1rem 1.1rem 0;
-      border-bottom: 1px solid var(--soft);
-      vertical-align: top;
-      line-height: 1.4;
-    }
-    .impact-table tr:last-child td { border-bottom: none; }
-    .impact-table td:first-child { font-weight: 600; }
-    .tags { display: flex; flex-wrap: wrap; gap: .3rem; }
-    .tag {
-      font-size: .58rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      font-weight: 600;
-      padding: .18em .6em;
-      border: 1px solid var(--soft);
-      border-radius: 999px;
-    }
-
-    /* ── OUTCOME ── */
-    .outcome-block {
-      max-width: var(--maxw);
-      margin-inline: auto;
-      padding: 0 var(--gutter) var(--if-gap);
-    }
-    .outcome-inner {
-      background: var(--surface);
-      border: 1px solid var(--soft);
-      padding: clamp(2rem,4vw,3.5rem);
-    }
-    .outcome-inner p {
-      font-size: clamp(1rem,1.4vw,1.2rem);
-      line-height: 1.7;
-      color: var(--black);
-      max-width: 66ch;
-    }
-
-    /* ── MOSAIC ── */
-    .mosaic {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      grid-auto-rows: clamp(140px,17vw,230px);
-      gap: 1px;
-      background: var(--soft);
-      max-width: var(--maxw);
-      margin-inline: auto;
-    }
-    .mosaic-cell {
-      background: var(--white);
-      overflow: hidden;
-    }
-    .mosaic-cell img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%);
-      transition: filter .4s, transform .4s;
-    }
-    .mosaic-cell:hover img {
-      filter: grayscale(0%);
-      transform: scale(1.04);
-    }
-    .mosaic-cell--wide { grid-column: span 2; }
-    .mosaic-cell--tall { grid-row: span 2; }
-    .mosaic-cell--ph {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: .35rem;
-      background: var(--surface);
-    }
-    .mosaic-cell--ph span {
-      font-size: .52rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--mid);
-      font-weight: 600;
-    }
-
-    /* ── FEATURED PROJECT ── */
-    .featured-header {
-      max-width: var(--maxw);
-      margin-inline: auto;
-      padding: var(--if-gap) var(--gutter) 2rem;
-    }
-    .featured-eyebrow {
-      font-size: .62rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--mid);
-      font-weight: 600;
-      display: block;
-      border-top: 1px solid var(--soft);
-      padding-top: .6rem;
-      margin-bottom: 1rem;
-    }
-    .featured-title {
-      font-size: clamp(2rem,4vw,3.5rem);
-      font-weight: 600;
-      letter-spacing: -.03em;
-      line-height: 1;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .cs-hero { grid-template-columns: 1fr; min-height: auto; }
-      .cs-hero__left { border-right: none; border-bottom: 1px solid var(--black); min-height: 55svh; }
-      .cs-body { grid-template-columns: 1fr; }
-      .cs-body__label { position: static; }
-      .spread-grid { grid-template-columns: 1fr 1fr; }
-      .spread-cell--wide { grid-column: span 2; }
-      .mosaic { grid-template-columns: repeat(2,1fr); }
-    }
-    @media (max-width: 600px) {
-      .cs-hero__title { font-size: clamp(2.8rem,15vw,4.5rem); }
-      .cs-hero__meta { grid-template-columns: 1fr; }
-      .spread-grid { grid-template-columns: 1fr; }
-      .spread-cell--wide,
-      .spread-cell--tall { grid-column: span 1; grid-row: span 1; aspect-ratio: 4/3; }
-      .mosaic { grid-template-columns: 1fr 1fr; }
-      .mosaic-cell--tall { grid-row: span 1; }
-      .impact-table { font-size: .75rem; }
-      .chapter-number { display: none; }
-    }
-  </style>
 </head>
 <body>
 
@@ -441,7 +14,7 @@
 <nav class="topnav always" id="navbar" role="navigation" aria-label="Main navigation">
   <ul>
     <li class="nav-logo"><a href="index.html">Jani Buńka</a></li>
-    <li style="display:flex;align-items:center;gap:1rem;">
+    <li class="nav-actions">
       <div class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
         <a href="index.html#work">Work</a>
@@ -498,18 +71,18 @@
   <!-- ════════ CLIENTS TICKER ════════ -->
   <div class="clients-bar" aria-label="Selected clients">
     <div class="clients-track" aria-hidden="true">
-      <span class="client-item"><img src="Pic/client-logos/BaByliss-logo.svg" alt="BaByliss" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/5327.Gozney-logo_burnt_rgb.png" alt="Gozney" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/logo_isov-e1755514228530.png" alt="ISOV" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/BHBD_logotype.svg" alt="BHBD" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/BARDOT_LOGO_400x92_9904fad3-b8b4-47ec-b3c1-dff0ee9caf2d_220x@2x.avif" alt="Bardot" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/fissler.svg" alt="Fissler" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/BaByliss-logo.svg" alt="BaByliss" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/5327.Gozney-logo_burnt_rgb.png" alt="Gozney" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/logo_isov-e1755514228530.png" alt="ISOV" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/BHBD_logotype.svg" alt="BHBD" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/BARDOT_LOGO_400x92_9904fad3-b8b4-47ec-b3c1-dff0ee9caf2d_220x@2x.avif" alt="Bardot" loading="lazy"></span>
-      <span class="client-item"><img src="Pic/client-logos/fissler.svg" alt="Fissler" loading="lazy"></span>
+      <span class="client-item"><img src="Pic/client-logos/BaByliss-logo.svg" alt="BaByliss"></span>
+      <span class="client-item"><img src="Pic/client-logos/5327.Gozney-logo_burnt_rgb.png" alt="Gozney"></span>
+      <span class="client-item"><img src="Pic/client-logos/logo_isov-e1755514228530.png" alt="ISOV"></span>
+      <span class="client-item"><img src="Pic/client-logos/BHBD_logotype.svg" alt="BHBD"></span>
+      <span class="client-item"><img src="Pic/client-logos/BARDOT_LOGO_400x92_9904fad3-b8b4-47ec-b3c1-dff0ee9caf2d_220x@2x.avif" alt="Bardot"></span>
+      <span class="client-item"><img src="Pic/client-logos/fissler.svg" alt="Fissler"></span>
+      <span class="client-item"><img src="Pic/client-logos/BaByliss-logo.svg" alt="" role="presentation"></span>
+      <span class="client-item"><img src="Pic/client-logos/5327.Gozney-logo_burnt_rgb.png" alt="" role="presentation"></span>
+      <span class="client-item"><img src="Pic/client-logos/logo_isov-e1755514228530.png" alt="" role="presentation"></span>
+      <span class="client-item"><img src="Pic/client-logos/BHBD_logotype.svg" alt="" role="presentation"></span>
+      <span class="client-item"><img src="Pic/client-logos/BARDOT_LOGO_400x92_9904fad3-b8b4-47ec-b3c1-dff0ee9caf2d_220x@2x.avif" alt="" role="presentation"></span>
+      <span class="client-item"><img src="Pic/client-logos/fissler.svg" alt="" role="presentation"></span>
     </div>
   </div>
 
@@ -561,7 +134,7 @@
     </div>
 
     <!-- Spreads -->
-    <div class="cs-section" style="padding-bottom:0;"><span class="section-label" style="padding:0 0 1rem;border-top:none;">Selected spreads &amp; press features</span></div>
+    <div class="cs-section cs-section--flush-bottom"><span class="section-label section-label--plain">Selected spreads &amp; press features</span></div>
     <div class="spread-grid">
       <!-- IMAGES: Pic/image-factory/Press Spreads/ -->
       <div class="spread-cell spread-cell--wide"><img src="Pic/image-factory/Press Spreads/BHBD Persbericht Nederlands (B2C)-page-00001.jpg" alt="BHBD press spread" loading="lazy"></div>
@@ -625,7 +198,7 @@
     </div>
 
     <!-- Pitch covers grid -->
-    <div class="spread-grid" style="grid-template-columns:repeat(4,1fr);">
+    <div class="spread-grid spread-grid--four">
       <!--
         IMAGES: Pic/image-factory/Pitch Covers/
         TODO: swap in real filenames below once confirmed (folder confirmed to exist, exact file list not yet provided)
@@ -636,9 +209,9 @@
       <div class="spread-cell spread-cell--ph"><img src="Pic/image-factory/Pitch Covers/BHBD proposal (2026).png" alt="BHBD proposal" loading="lazy"></div>
     </div>
 
-    <div class="outcome-block" style="padding-top:var(--if-gap);">
+    <div class="outcome-block outcome-block--spaced">
       <div class="outcome-inner">
-        <span class="impact-label" style="display:block;margin-bottom:1.2rem;">Outcome</span>
+        <span class="impact-label outcome-label">Outcome</span>
         <p>These proposals played a key role in communicating campaign ideas and event concepts, providing clients with a clear visual understanding of each project's direction before production began. Many of the concepts presented progressed into fully realised campaigns and branded experiences.</p>
       </div>
     </div>
@@ -669,7 +242,7 @@
       <h3 class="featured-title">BaByliss Heritage Journey</h3>
     </div>
 
-    <div class="cs-section" style="padding-top:0;">
+    <div class="cs-section cs-section--flush-top">
       <div class="cs-body">
         <span class="cs-body__label">Event Identity &amp;<br>Collateral</span>
         <div class="cs-body__text">
@@ -692,16 +265,16 @@
       <div class="mosaic-cell mosaic-cell--wide mosaic-cell--ph"><img src="Pic/image-factory/Event images/Reims day 1 - 0.jpg" alt="Event image" loading="lazy"></div>
       <div class="mosaic-cell mosaic-cell--tall mosaic-cell--ph"><img src="Pic/image-factory/Event images/IMG_4154.PNG" alt="Event image" loading="lazy"></div>
       <div class="mosaic-cell mosaic-cell--ph"><img src="Pic/image-factory/Event images/IMG_4135.png" alt="Event image" loading="lazy"></div>
-      <div class="mosaic-cell mosaic-cell--tall mosaic-cell--ph"><img src="Pic/image-factory/Event images/IMG_4152.png" alt="Event image" loading="lazy"></div>
+      <div class="mosaic-cell mosaic-cell--tall mosaic-cell--ph"><img src="Pic/image-factory/Event images/IMG_4152.PNG" alt="Event image" loading="lazy"></div>
       <div class="mosaic-cell mosaic-cell--tall mosaic-cell--ph"><img src="Pic/image-factory/Event images/IMG_4162.PNG" alt="Event image" loading="lazy"></div>
       <div class="mosaic-cell mosaic-cell--ph"><img src="Pic/image-factory/Event images/Reims Day 2-23.jpg" alt="Event image" loading="lazy"></div>
       <div class="mosaic-cell mosaic-cell--ph"><img src="Pic/image-factory/Event images/Reims day 1-33.jpg" alt="Event image" loading="lazy"></div>
       <div class="mosaic-cell mosaic-cell--ph"><img src="Pic/image-factory/Event images/IMG_4164.PNG" alt="Event image" loading="lazy"></div>
     </div>
 
-    <div class="outcome-block" style="padding-top:var(--if-gap);">
+    <div class="outcome-block outcome-block--spaced">
       <div class="outcome-inner">
-        <span class="impact-label" style="display:block;margin-bottom:1.2rem;">Outcome</span>
+        <span class="impact-label outcome-label">Outcome</span>
         <p>The project demonstrates my ability to design beyond individual assets, creating a cohesive visual language across every stage of an event. By considering both the guest experience and the practical requirements of production, I ensured that every touchpoint contributed to a consistent and memorable brand presence.</p>
       </div>
     </div>
@@ -711,7 +284,7 @@
 
 <!-- ── FOOTER ── -->
 <footer class="site-footer">
-  <p class="footer-copy">© 2025 Jani Buńka. All rights reserved.</p>
+  <p class="footer-copy">© 2026 Jani Buńka. All rights reserved.</p>
   <div class="footer-links">
     <a href="https://www.instagram.com/jani_bun.jpg/" aria-label="Instagram" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>

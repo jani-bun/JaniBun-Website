@@ -87,7 +87,7 @@
     </div>
     <br>
    
-    <div class="section" style="padding: 0;">
+    <div class="section section--flush">
 
           <svg class="notch top" width="180" height="20" viewBox="0 0 180 20" xmlns="http://www.w3.org/2000/svg">
       <polygon points="0,0 20,20 160,20 180,0" fill="transparent" stroke="#444" stroke-width="2"/>
@@ -124,7 +124,7 @@
   <div class="snappable-grids">
     <!-- Left grid 2x2 -->
      
-     <div class="section" style="width:42%">
+     <div class="section section--perspective">
       <svg class="notch top" width="180" height="20" viewBox="0 0 180 20" xmlns="http://www.w3.org/2000/svg">
       <polygon points="0,0 20,20 160,20 180,0" fill="transparent" stroke="#444" stroke-width="2"/>
     </svg>
@@ -151,7 +151,7 @@
     </div>
 
     <!-- Right grid 2x2 -->
-     <div class="section" style="width:42%">
+     <div class="section section--perspective">
       <svg class="notch top" width="180" height="20" viewBox="0 0 180 20" xmlns="http://www.w3.org/2000/svg">
       <polygon points="0,0 20,20 160,20 180,0" fill="transparent" stroke="#444" stroke-width="2"/>
     </svg>
@@ -322,9 +322,8 @@ document.addEventListener("DOMContentLoaded", () => {
  // Golden SVG icons
  const icons = {
    check: `
-     <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          style="vertical-align:middle; margin-right:6px;">
+     <svg class="result-icon" width="26" height="26" viewBox="0 0 24 24" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
        <path d="M4 13l5 5L20 6"
              stroke="gold"
              stroke-width="3"
@@ -333,9 +332,8 @@ document.addEventListener("DOMContentLoaded", () => {
      </svg>
    `,
    cross: `
-     <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          style="vertical-align:middle; margin-right:6px;">
+     <svg class="result-icon" width="26" height="26" viewBox="0 0 24 24" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
        <path d="M6 6l12 12M18 6l-12 12"
              stroke="gold"
              stroke-width="3"
@@ -365,10 +363,10 @@ document.addEventListener("DOMContentLoaded", () => {
    const resultEl = document.getElementById("result");
 
    if (match) {
-     resultEl.innerHTML = `${icons.check}<span style="color:gold; font-weight:bold;">${match.message}</span>`;
+     resultEl.innerHTML = `${icons.check}<span class="result-message">${match.message}</span>`;
      window.open(`pdf/${match.pdf}`, '_blank');
    } else {
-     resultEl.innerHTML = `${icons.cross}<span style="color:gold; font-weight:bold;">No matching story arrangement found.</span>`;
+     resultEl.innerHTML = `${icons.cross}<span class="result-message">No matching story arrangement found.</span>`;
    }
  });
 </script>

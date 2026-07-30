@@ -154,6 +154,30 @@ p {
   backdrop-filter: blur(1px);
 }
 
+.section--flush {
+  padding: 0;
+}
+
+.section--perspective {
+  width: 42%;
+}
+
+.result-icon {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.result-message {
+  color: gold;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .section--perspective {
+    width: 90%;
+  }
+}
+
 .section:hover {
       box-shadow:
         0 0 7px #ffe81f,
