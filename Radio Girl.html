@@ -34,19 +34,22 @@
   <div class="game-section">
     <div class="game-iframe-col">
       <div style="position:relative;padding-top:88%;overflow:hidden;">
-        <iframe src="https://cartridge.not247.online/game/radio-girl/" title="Play Radio Girl"
-          style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" loading="lazy"></iframe>
+        <div id="radio-girl-game" aria-label="Play Radio Girl"
+          style="position:absolute;inset:0;width:100%;height:100%;background:#000;"></div>
       </div>
     </div>
     <div class="game-info-col">
       <span class="project-tag">Play in browser</span>
       <h2>Play the Game</h2>
       <div class="controls-table">
-        <div><kbd>W</kbd> / <kbd>↑</kbd></div><span>Move up</span>
-        <div><kbd>S</kbd> / <kbd>↓</kbd></div><span>Move down</span>
-        <div><kbd>A</kbd> / <kbd>←</kbd></div><span>Move left</span>
-        <div><kbd>D</kbd> / <kbd>→</kbd></div><span>Move right</span>
-        <div><kbd>Z</kbd> / <kbd>J</kbd> / <kbd>Alt</kbd></div><span>Select / Action</span>
+        <div><kbd>↑</kbd></div><span>Move up</span>
+        <div><kbd>↓</kbd></div><span>Move down</span>
+        <div><kbd>←</kbd></div><span>Move left</span>
+        <div><kbd>→</kbd></div><span>Move right</span>
+        <div><kbd>Z</kbd></div><span>Action / continue dialogue</span>
+        <div><kbd>X</kbd></div><span>Back / cancel</span>
+        <div><kbd>Enter</kbd></div><span>Start</span>
+        <div><kbd>V</kbd></div><span>Select</span>
       </div>
     </div>
   </div>
@@ -61,4 +64,32 @@
 <script>
 const t=document.getElementById("navToggle"),n=document.getElementById("navLinks");
 if(t&&n)t.addEventListener("click",()=>n.classList.toggle("open"));
-</script><script src="nav.js"></script></body></html>
+</script>
+<script>
+window.EJS_player = "#radio-girl-game";
+window.EJS_core = "mgba";
+window.EJS_controlScheme = "gb";
+window.EJS_gameName = "Radio Girl";
+window.EJS_gameUrl = "Pic/radio-girl/Game/radio-girl.gb";
+window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+window.EJS_threads = false;
+window.EJS_startOnLoaded = false;
+window.EJS_color = "#f2a7c3";
+window.EJS_defaultControls = {
+  0: {
+    0: { value: "x", value2: "BUTTON_2" },
+    2: { value: "v", value2: "SELECT" },
+    3: { value: "enter", value2: "START" },
+    4: { value: "up arrow", value2: "DPAD_UP" },
+    5: { value: "down arrow", value2: "DPAD_DOWN" },
+    6: { value: "left arrow", value2: "DPAD_LEFT" },
+    7: { value: "right arrow", value2: "DPAD_RIGHT" },
+    8: { value: "z", value2: "BUTTON_1" }
+  },
+  1: {},
+  2: {},
+  3: {}
+};
+</script>
+<script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+<script src="nav.js"></script></body></html>
