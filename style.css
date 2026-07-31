@@ -1191,31 +1191,26 @@ body:has(#heroWrapper) {
   --display-font: "Inter", Arial, sans-serif;
 }
 
-body:has(#heroWrapper) .hero::before,
-body:has(#heroWrapper) .hero::after {
+body:has(#heroWrapper) .hero-details {
   position: absolute;
+  top: clamp(1.25rem, 3.5vh, 2.5rem);
+  left: var(--gutter);
+  right: var(--gutter);
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
   font-size: clamp(.56rem, .7vw, .72rem);
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: .18em;
+  line-height: 1.2;
+  letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--black);
   pointer-events: none;
 }
-body:has(#heroWrapper) .hero::before {
-  content: "Visual identities · Editorial · Image-making";
-  left: var(--gutter);
-  top: 50%;
-  writing-mode: vertical-rl;
-  transform: translateY(-50%) rotate(180deg);
-}
-body:has(#heroWrapper) .hero::after {
-  content: "Rotterdam · The Netherlands";
-  right: var(--gutter);
-  top: 50%;
-  writing-mode: vertical-rl;
-  transform: translateY(-50%);
+body:has(#heroWrapper) .hero-details span {
+  white-space: nowrap;
 }
 
 body:has(#heroWrapper) svg.squiggle {
@@ -1320,8 +1315,13 @@ body:has(#heroWrapper) .footer-copy {
 }
 
 @media (max-width: 768px) {
-  body:has(#heroWrapper) .hero::before,
-  body:has(#heroWrapper) .hero::after { display: none; }
+  body:has(#heroWrapper) .hero-details {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .45rem;
+    font-size: clamp(.52rem, 2.25vw, .64rem);
+    letter-spacing: .1em;
+  }
   body:has(#heroWrapper) svg.squiggle { width: min(94vw, 450px); }
   body:has(#heroWrapper) #work::before {
     padding-top: 3.5rem;
@@ -1330,6 +1330,24 @@ body:has(#heroWrapper) .footer-copy {
   body:has(#heroWrapper) .filter-bar { overflow-x: auto; }
   body:has(#heroWrapper) .btn-group { flex-wrap: nowrap; }
   body:has(#heroWrapper) .tile-meta { min-height: 4.5rem; }
+}
+
+/* Keep EmulatorJS touch controls below the Game Boy screen on phones. */
+@media (max-width: 768px) {
+  .radio-girl-viewport {
+    aspect-ratio: auto;
+    height: calc((100vw - 4rem) * .88 + 190px);
+  }
+  #radio-girl-game .ejs_canvas_parent {
+    top: 0 !important;
+    bottom: auto !important;
+    height: calc(100% - 190px) !important;
+  }
+  #radio-girl-game .ejs_virtualGamepad_parent {
+    top: auto !important;
+    bottom: 0 !important;
+    height: 180px !important;
+  }
 }
 
 /* ── EDITORIAL SYSTEM: PROJECT + ABOUT PAGES ───────────────────────────── */
