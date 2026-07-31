@@ -1605,6 +1605,28 @@ body:not(:has(#heroWrapper)) .footer-copy {
       opacity: .7;
       transition: filter .3s, opacity .3s;
     }
+
+    .team-photo {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: var(--if-gap) var(--gutter);
+    }
+    .team-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: none;
+    }
+    .team-photo figcaption {
+      margin-top: .6rem;
+      padding-top: .5rem;
+      border-top: 1px solid var(--black);
+      font-size: .58rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
     .client-item:hover img { filter: grayscale(0%); opacity: 1; }
 
     /* ── CHAPTER ── */
