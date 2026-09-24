@@ -908,6 +908,26 @@ svg.squiggle path {
 }
 .controls-table span { color: var(--mid); }
 
+/* signature image — no placeholder backing behind the transparent svg */
+.media-signature { background: transparent; }
+.media-signature img { object-fit: contain; }
+
+/* embedded interactive wireframe */
+.wireframe-viewport {
+  grid-column: 1 / -1;
+  margin: clamp(2rem, 4vw, 4rem) var(--gutter);
+  height: clamp(420px, 70vh, 760px);
+  border: 1px solid var(--soft);
+  overflow: hidden;
+  background: var(--surface);
+}
+.wireframe-viewport iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
 /* video */
 .video-wrap {
   max-width: var(--maxw);
@@ -1380,7 +1400,7 @@ body:not(:has(#heroWrapper)) .project-hero__info::before {
 body:not(:has(#heroWrapper)) .project-title {
   max-width: 9ch;
   font-family: var(--font) !important;
-  font-size: clamp(4rem, 8vw, 8rem);
+  font-size: clamp(4rem, 7vw, 8rem);
   font-weight: 600;
   line-height: .78;
   letter-spacing: -.075em;
@@ -1477,12 +1497,12 @@ body:not(:has(#heroWrapper)) .footer-copy {
 @media (max-width: 768px) {
   body:not(:has(#heroWrapper)) .project-hero__info::before { display: none; }
   body:not(:has(#heroWrapper)) .project-title {
-    font-size: clamp(3.5rem, 17vw, 6rem);
+    font-size: clamp(3.5rem, 15vw, 6rem);
   }
   body:not(:has(#heroWrapper)) .project-body { grid-template-columns: 1fr; }
   body:not(:has(#heroWrapper)) .project-body__text p { font-size: 1.2rem; }
   body:not(:has(#heroWrapper)) .about-content h1 {
-    font-size: clamp(3.5rem, 17vw, 6rem);
+    font-size: clamp(3.5rem, 15vw, 6rem);
   }
 }
 
